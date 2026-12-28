@@ -12,7 +12,7 @@ public class Main {
             String type = in.next();
             String name = in.next();
             int age = in.nextInt();
-            if type.equals("dog")
+            if (type.equals("dog"))
             {
                 animals[i] = new Dog(name, age);
             }
@@ -27,7 +27,20 @@ public class Main {
         }
         for (int i = 0; i < n; i++)
         {
-            if (t)
+            System.out.println(animals[i]);
+        }
+        Boolean hasPets = false;
+        for (Animal a : animals)
+        {
+            if (a instanceof iPet)
+            {
+                if (hasPets == false)
+                {
+                    System.out.println("Pets:");
+                    hasPets = true;
+                }
+                System.out.println((iPet) a.play());
+            }
         }
     }
 }

@@ -29,4 +29,10 @@ public abstract class Animal
         this.name = name;
     }
 
+    @Override
+    public String toString()
+    {
+        return name + " (" + age + ") : " + sound();
+    }
+
 }
