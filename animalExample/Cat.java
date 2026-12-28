@@ -8,34 +8,14 @@ public class Cat extends Animal implements iPet
     }
 
     @Override
-    public int getAge() {
-        return super.getAge();
-    }
-
-    @Override
-    public String getName() {
-        return super.getName();
-    }
-
-    @Override
-    public void setAge(int age) {
-        super.setAge(age);
-    }
-
-    @Override
-    public void setName(String name) {
-        super.setName(name);
-    }
-
-    @Override
-    public void sound()
+    public String sound()
     {
-        System.out.println("Мяу");
+        return "Мяу";
     }
 
     @Override
-    public void play()
+    public String play()
     {
-        System.out.println("Кусает пятки");
+        return "месит тесто";
     }
 }

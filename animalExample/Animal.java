@@ -11,7 +11,7 @@ public abstract class Animal
         this.age = age;
     }
 
-    public abstract void sound();
+    public abstract String sound();
 
     public int getAge() {
         return age;
