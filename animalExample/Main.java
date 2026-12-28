@@ -1,6 +1,7 @@
 package animalExample;
 
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args){
@@ -29,18 +30,21 @@ public class Main {
         {
             System.out.println(animals[i]);
         }
-        Boolean hasPets = false;
+        boolean hasPets = false;
         for (Animal a : animals)
         {
             if (a instanceof iPet)
             {
-                if (hasPets == false)
+                if (!hasPets)
                 {
                     System.out.println("Pets:");
                     hasPets = true;
                 }
-                System.out.println((iPet) a.play());
+                System.out.println(((iPet) a).play());
             }
         }
+        Arrays.sort(animals);
+        Animal oldest = animals[animals.length - 1];
+        System.out.println("Oldest: " + oldest.getName());
     }
 }

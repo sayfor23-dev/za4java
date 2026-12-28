@@ -1,6 +1,6 @@
 package animalExample;
 
-public abstract class Animal 
+public abstract class Animal implements Comparable<Animal>
 {
     private String name;
     private int age;
@@ -33,6 +33,12 @@ public abstract class Animal
     public String toString()
     {
         return name + " (" + age + ") : " + sound();
+    }
+
+    @Override
+    public int compareTo(Animal o)
+    {
+        return Integer.compare(this.age, o.age);
     }
 
 }
