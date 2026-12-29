@@ -84,7 +84,12 @@ public abstract class Vehicle implements Comparable<Vehicle>{
     @Override
     public int compareTo(Vehicle other)
     {
-        return this.model.compareTo(other.model);
+        int res = Integer.compare(this.calculatePrice(), other.calculatePrice());
+        if (res != 0)
+        {
+            return res;
+        }
+        return Integer.compare(this.id, other.id);
     }
 
 }
