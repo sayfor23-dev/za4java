@@ -79,4 +79,18 @@ public class Rental {
         }
         return fuelVehs;
     }
+
+    public List<Vehicle> getCheaperThan(int price)
+    {
+        List<Vehicle> cheaper = new ArrayList<>();
+        for (Vehicle vehicle : vehicles) {
+            if (vehicle.calculatePrice() < price)
+            {
+                cheaper.add(vehicle);
+            }
+        }
+        return cheaper;
+    }
+
+    
 }
