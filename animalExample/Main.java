@@ -2,30 +2,63 @@ package animalExample;
 
 import java.util.Scanner;
 import java.util.Arrays;
+import java.util.InputMismatchException;
 
 public class Main {
     public static void main(String[] args){
         Scanner in = new Scanner(System.in);
-        int n = in.nextInt();
+        while (true)
+        {
+            try
+            {
+                int n = in.nextInt();
+                if (n <= 0)
+                {
+                    throw new IllegalArgumentException(
+                        "Число должно быть больше 0"
+                    );
+                }
+                break;
+            }
+            catch (IllegalArgumentException e)
+            {
+                System.out.println("Ошибка: " + e.getMessage());
+            }
+            catch (InputMismatchException e)
+            {
+                System.out.println("Число должно быть целым и положительным");
+                in.next();
+            }
+        }
         Animal[] animals = new Animal[n];
         for (int i = 0; i < n; i++)
         {
             String type = in.next();
             String name = in.next();
             int age = in.nextInt();
-            if (type.equals("dog"))
+            try
             {
-                animals[i] = new Dog(name, age);
+                    if (type.equals("dog"))
+                {
+                    animals[i] = new Dog(name, age);
+                }
+                else if (type.equals("cat"))
+                {
+                    animals[i] = new Cat(name, age);
+                }
+                else
+                {
+                    animals[i] = new Cow(name, age);
+                }
             }
-            else if (type.equals("cat"))
+            catch (IllegalArgumentException e)
             {
-                animals[i] = new Cat(name, age);
-            }
-            else
-            {
-                animals[i] = new Cow(name, age);
+                System.out.println("Ошибка: " + e.getMessage());
             }
         }
+
+        in.close();
+
         for (int i = 0; i < n; i++)
         {
             System.out.println(animals[i]);
